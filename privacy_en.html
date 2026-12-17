@@ -87,11 +87,11 @@
   </div>
   <main>
 <h1>Privacy Policy</h1>
-<p class="updated"><strong>Last updated: 28 November 2026</strong></p>
+<p class="updated"><strong>Last updated: 17 December 2026</strong></p>
 <h2>CleverAlarm App</h2>
 <h3>Overview</h3>
 <p>CleverAlarm cares about your privacy. The app’s core alarm and task features (math, memory, sequence, steps, and similar tasks) work mostly offline. The app does <strong>not</strong> send your personal data to <strong>our own servers</strong>.</p>
-<p>The app may use third-party services for some features (for example Google AdMob, Unity Ads and InMobi mediation, Firebase Analytics/Crashlytics/Remote Config, and Google Play purchases, updates, and reviews). Those services may process <strong>technical data</strong> (including device or other identifiers) under their own privacy policies and may share it with Google and advertising partners (described below).</p>
+<p>The app may use third-party services for some features (for example Google AdMob, Unity Ads and InMobi mediation, Firebase Analytics/Crashlytics/Remote Config, Google Play purchases, updates, and reviews, and the weather services Open-Meteo and BigDataCloud). Those services may process <strong>technical data</strong> (including device or other identifiers) under their own privacy policies and may share it with Google and advertising partners (described below).</p>
 <h3>Data Collection and Local Storage</h3>
 <p>The app does not create a user account.</p>
 <p>The data the app uses and stores <strong>locally on your device</strong> (settings the app needs in order to work) includes:</p>
@@ -109,6 +109,7 @@
 <li>🖼️ Object Hunt task (selected object list)</li>
 <li>📷 QR / barcode task (saved code)</li>
 <li>🛡️ Shutdown protection on/off preference</li>
+<li>🌤️ Weather: the last forecast (cache) and, if you grant location permission, approximate location coordinates and the name of your city</li>
 </ul>
 <p>All of this information is stored only on your device (for example in SharedPreferences and local files inside the app).</p>
 <p><strong>Wallpaper (alarm screen background):</strong> If you choose, the app lets you pick an image from your device and crop it. The image you select may be copied into the app’s own local storage so the app can use it, and the path of that copy is stored on your device. The app does not upload the image to the internet and does not send it to our own servers.</p>
@@ -124,6 +125,24 @@
 <li>When you view the <strong>system alarm sounds</strong> list, information such as the title and URI of alarm sounds in Android’s system ringtone list is shown inside the app.</li>
 </ul>
 <p>The app does not upload these audio files to the internet.</p>
+<h3>Location and Weather</h3>
+<p>The weather screen in the app needs a place to show the forecast for. There are two ways this works:</p>
+<ul>
+<li><strong>If you do not grant location permission:</strong> the capital of the country in your device’s language/region settings is used. Your device’s location is not read.</li>
+<li><strong>If you grant location permission (optional):</strong> when you tap the location button on the weather screen, the app asks for <strong>approximate location</strong> permission (ACCESS_COARSE_LOCATION). If you allow it, your device’s approximate location is read and the weather for where you are is shown. Precise (fine) location is not requested.</li>
+</ul>
+<p>Location is read only while the app is open and you use the weather screen; it is not collected in the background. Alarms and tasks do not need location.</p>
+<p>For this purpose, the following data is sent from your device to third-party services:</p>
+<ul>
+<li><strong>Open-Meteo</strong> (api.open-meteo.com): approximate coordinates (rounded to roughly 1 km) to get the forecast. If you did not grant permission, the coordinates of the capital are sent.</li>
+<li><strong>BigDataCloud</strong> (api.bigdatacloud.net): approximate coordinates and the app language, to look up the city name.</li>
+</ul>
+<p>As with any internet request, these services can see your IP address and may process it under their own privacy policies. The app does <strong>not</strong> send this data to our own servers, does not link it to a user account, and does not use it for advertising.</p>
+<p>The approximate coordinates and city name are stored only on your device so they can be reused the next time. You can withdraw the permission at any time in Android settings; the app then goes back to using the capital.</p>
+<ul>
+<li>Open-Meteo privacy: <a href="https://open-meteo.com/en/terms">https://open-meteo.com/en/terms</a></li>
+<li>BigDataCloud privacy: <a href="https://www.bigdatacloud.com/privacy">https://www.bigdatacloud.com/privacy</a></li>
+</ul>
 <h3>Internet Connection</h3>
 <p>⚠️ The app may use an internet connection in these cases:</p>
 <ul>
@@ -134,6 +153,7 @@
 <li>Purchases and purchase restore (Google Play Billing)</li>
 <li>In-app update check (Google Play In-App Update)</li>
 <li>In-app review request (Google Play In-App Review)</li>
+<li>Weather forecast and city name (Open-Meteo, BigDataCloud)</li>
 <li>Showing the in-app “Privacy Policy” page from GitHub (WebView)</li>
 </ul>
 <p>⚠️ The “Privacy Policy” page shows a document hosted on GitHub inside the app (WebView). When you open that page, hosting and infrastructure providers (for example GitHub) may process some technical data (for example IP address, device information, and request time) in ordinary web server logs.</p>
@@ -221,6 +241,7 @@ Used to measure app performance, understand which screens are used, and see whet
 <li><strong>FOREGROUND_SERVICE / FOREGROUND_SERVICE_MEDIA_PLAYBACK</strong>: To keep alarm audio playing reliably in the background</li>
 <li><strong>USE_EXACT_ALARM / SCHEDULE_EXACT_ALARM</strong>: To schedule alarms at the exact time</li>
 <li><strong>INTERNET / ACCESS_NETWORK_STATE</strong>: For ads, analytics, crash reports, remote configuration, purchases, updates/reviews, and the privacy policy page</li>
+<li><strong>ACCESS_COARSE_LOCATION</strong>: On the weather screen, only if you tap the location button and allow it, to read your approximate location and show the weather where you are. It is optional; the app works without it</li>
 <li><strong>MODIFY_AUDIO_SETTINGS</strong>: To manage alarm sound and playback settings</li>
 <li><strong>SYSTEM_ALERT_WINDOW</strong>: On some devices, to show the alarm interface above other apps (can be managed in system settings)</li>
 <li><strong>CAMERA</strong>: For QR / barcode scanning and Object Hunt (object recognition) tasks. The camera image is processed on the device during these tasks and is not uploaded to our own servers</li>
@@ -233,6 +254,7 @@ Used to measure app performance, understand which screens are used, and see whet
 <h3>Control and Choices</h3>
 <ul>
 <li>You can limit personalized ads in Android settings (advertising ID and personalization settings).</li>
+<li>You can turn off the location permission at any time in Android settings (Apps &gt; CleverAlarm &gt; Permissions).</li>
 <li>To clear the app’s local data, you can use “Clear storage” on Android or iOS.</li>
 </ul>
 <h3>Data Security</h3>
@@ -251,6 +273,7 @@ Used to measure app performance, understand which screens are used, and see whet
 <li>✅ Wallpapers, camera images, and audio files you select are not uploaded to the internet</li>
 <li>⚠️ For ads, analytics, and crash reports, Google (AdMob, Analytics, Crashlytics) and ad mediation may process and share a device identifier</li>
 <li>⚠️ Purchase, update, and review flows run through Google Play services</li>
+<li>⚠️ For weather (optional), your approximate location is sent to Open-Meteo and BigDataCloud; if you do not grant location permission, the capital city is used</li>
 </ul>
 <p><strong>You can use the app with confidence.</strong></p></div>
   </main>
