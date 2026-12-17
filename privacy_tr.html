@@ -87,11 +87,11 @@
   </div>
   <main>
 <h1>Gizlilik Politikası</h1>
-<p class="updated"><strong>Son Güncelleme: 28 Kasım 2026</strong></p>
+<p class="updated"><strong>Son Güncelleme: 17 Aralık 2026</strong></p>
 <h2>CleverAlarm Uygulaması</h2>
 <h3>Genel Bakış</h3>
 <p>CleverAlarm uygulaması, gizliliğinize önem verir. Uygulamanın temel alarm ve görev (matematik, hafıza, sıra, adım vb.) özellikleri büyük ölçüde çevrimdışı çalışır. Uygulama <strong>kendi sunucularımıza</strong> kişisel verilerinizi göndermez.</p>
-<p>Bu uygulama bazı özellikler için üçüncü taraf servisler (ör. Google AdMob, Unity Ads aracılığı, Firebase Analytics/Crashlytics/Remote Config, Google Play satın alma/güncelleme/yorum) kullanabilir. Bu servisler kendi gizlilik politikaları kapsamında <strong>teknik veriler</strong> (cihaz veya diğer kimlikler dahil) işleyebilir ve Google / reklam ortaklarıyla paylaşabilir (aşağıda).</p>
+<p>Bu uygulama bazı özellikler için üçüncü taraf servisler (ör. Google AdMob, Unity Ads aracılığı, Firebase Analytics/Crashlytics/Remote Config, Google Play satın alma/güncelleme/yorum, hava durumu servisleri Open-Meteo ve BigDataCloud) kullanabilir. Bu servisler kendi gizlilik politikaları kapsamında <strong>teknik veriler</strong> (cihaz veya diğer kimlikler dahil) işleyebilir ve Google / reklam ortaklarıyla paylaşabilir (aşağıda).</p>
 <h3>Veri Toplama ve Yerel Saklama</h3>
 <p>Uygulama bir kullanıcı hesabı oluşturmaz.</p>
 <p>Uygulamanın kullandığı ve <strong>cihazınızda yerel olarak</strong> saklanan veriler (uygulamanın çalışması için gereken ayarlar) şunlardır:</p>
@@ -109,6 +109,7 @@
 <li>🖼️ Eşya Avı görevi (seçilen nesne listesi)</li>
 <li>📷 QR / barkod görevi (kayıtlı kod bilgisi)</li>
 <li>🛡️ Kapanma koruması açık/kapalı tercihi</li>
+<li>🌤️ Hava durumu: son hava durumu bilgisi (önbellek) ve, konum iznini verirseniz, yaklaşık konum koordinatları ile bulunduğunuz şehrin adı</li>
 </ul>
 <p>Bu bilgilerin tamamı yalnızca cihazınızda (örn. SharedPreferences ve uygulama içi yerel dosyalar) saklanır.</p>
 <p><strong>Duvar kağıdı (alarm ekranı arka planı):</strong> Uygulama, isterseniz cihazınızdan bir görsel seçmenize ve kırpmanıza (crop) izin verir. Seçtiğiniz görsel, yalnızca uygulamanın çalışabilmesi için uygulamanın kendi yerel depolama alanına kopyalanabilir ve bu kopyanın yolu cihazınızda saklanır. Görsel uygulama tarafından internete yüklenmez ve uygulamanın kendi sunucularına gönderilmez.</p>
@@ -124,6 +125,24 @@
 <li><strong>Sistem alarm sesleri</strong> listesini görüntülediğinizde, Android’in sistem zil sesi listesindeki alarm seslerine ait başlık/URI gibi bilgiler uygulama içinde gösterilir.</li>
 </ul>
 <p>Bu ses dosyaları uygulama tarafından internete yüklenmez.</p>
+<h3>Konum ve Hava Durumu</h3>
+<p>Uygulamadaki hava durumu ekranı, hava durumunu göstermek için bir yer bilgisine ihtiyaç duyar. Bunun için iki yol vardır:</p>
+<ul>
+<li><strong>Konum izni vermezseniz:</strong> Cihazınızın dil/bölge ayarındaki ülkenin başkenti kullanılır. Bu durumda cihazınızın konumu okunmaz.</li>
+<li><strong>Konum izni verirseniz (isteğe bağlı):</strong> Hava durumu ekranındaki konum düğmesine dokunduğunuzda uygulama sizden <strong>yaklaşık konum</strong> izni (ACCESS_COARSE_LOCATION) ister. İzin verirseniz cihazınızın yaklaşık konumu okunur ve bulunduğunuz yerin hava durumu gösterilir. Kesin (hassas) konum izni istenmez.</li>
+</ul>
+<p>Konum yalnızca uygulama açıkken ve hava durumu ekranını kullandığınızda okunur; arka planda konum alınmaz. Alarmlar ve görevler konum gerektirmez.</p>
+<p>Bu amaçla şu veriler cihazınızdan üçüncü taraf servislere gönderilir:</p>
+<ul>
+<li><strong>Open-Meteo</strong> (api.open-meteo.com): Hava durumu tahminini almak için yaklaşık koordinatlar (yaklaşık 1 km duyarlılıkta yuvarlanmış). İzin vermediyseniz başkentin koordinatları gönderilir.</li>
+<li><strong>BigDataCloud</strong> (api.bigdatacloud.net): Koordinatlardan şehir adını öğrenmek için yaklaşık koordinatlar ve uygulama dili.</li>
+</ul>
+<p>Bu servisler, her internet isteğinde olduğu gibi IP adresinizi görebilir ve kendi gizlilik politikalarına göre işleyebilir. Uygulama bu verileri kendi sunucularımıza <strong>göndermez</strong>, bir kullanıcı hesabıyla ilişkilendirmez ve reklam amacıyla kullanmaz.</p>
+<p>Yaklaşık koordinatlar ve şehir adı, bir sonraki açılışta tekrar kullanılabilmesi için yalnızca cihazınızda saklanır. İzni Android ayarlarından istediğiniz zaman geri alabilirsiniz; bu durumda uygulama başkent bilgisine döner.</p>
+<ul>
+<li>Open-Meteo gizlilik: <a href="https://open-meteo.com/en/terms">https://open-meteo.com/en/terms</a></li>
+<li>BigDataCloud gizlilik: <a href="https://www.bigdatacloud.com/privacy">https://www.bigdatacloud.com/privacy</a></li>
+</ul>
 <h3>İnternet Bağlantısı</h3>
 <p>⚠️ Bu uygulama aşağıdaki durumlarda internet bağlantısı kullanabilir:</p>
 <ul>
@@ -134,6 +153,7 @@
 <li>Satın alma ve satın alma geri yükleme işlemleri (Google Play Billing)</li>
 <li>Uygulama içi güncelleme kontrolü (Google Play In-App Update)</li>
 <li>Uygulama içi değerlendirme/yorum isteme (Google Play In-App Review)</li>
+<li>Hava durumu tahmini ve şehir adı (Open-Meteo, BigDataCloud)</li>
 <li>Uygulama içindeki “Gizlilik Politikası” sayfasının GitHub üzerinden görüntülenmesi (WebView)</li>
 </ul>
 <p>⚠️ “Gizlilik Politikası” sayfası GitHub üzerinde barındırılan bir dokümanı uygulama içinde (WebView) görüntüler. Bu sayfayı açtığınızda barındırma/altyapı sağlayıcıları (örn. GitHub) standart web sunucu günlükleri kapsamında bazı teknik verileri (örn. IP adresi, cihaz bilgisi, istek zamanı) işleyebilir.</p>
@@ -220,6 +240,7 @@ Uygulama performansını ölçmek, hangi ekranların kullanıldığını anlamak
 <li><strong>FOREGROUND_SERVICE / FOREGROUND_SERVICE_MEDIA_PLAYBACK</strong>: Alarm sesi/çalma sırasında arka planda güvenilir çalışabilmek için</li>
 <li><strong>USE_EXACT_ALARM / SCHEDULE_EXACT_ALARM</strong>: Alarmları tam zamanında kurabilmek için</li>
 <li><strong>INTERNET / ACCESS_NETWORK_STATE</strong>: Reklamlar, analiz, çökme raporu, uzaktan yapılandırma, satın alma, güncelleme/yorum ve gizlilik politikası sayfası için</li>
+<li><strong>ACCESS_COARSE_LOCATION</strong>: Hava durumu ekranında, yalnızca siz konum düğmesine dokunup izin verirseniz, bulunduğunuz yerin hava durumunu gösterebilmek için yaklaşık konumu okumak. İsteğe bağlıdır; izin vermeden de uygulama çalışır</li>
 <li><strong>MODIFY_AUDIO_SETTINGS</strong>: Alarm sesi/oynatım ayarlarını yönetebilmek için</li>
 <li><strong>SYSTEM_ALERT_WINDOW</strong>: Bazı cihazlarda alarm arayüzünü diğer uygulamaların üstünde gösterebilmek için (sistem ayarlarından yönetilebilir)</li>
 <li><strong>CAMERA</strong>: QR / barkod tarama ve Eşya Avı (nesne tanıma) görevleri için. Kamera görüntüsü bu görevler sırasında cihazda işlenir; uygulamanın kendi sunucusuna yüklenmez</li>
@@ -232,6 +253,7 @@ Uygulama performansını ölçmek, hangi ekranların kullanıldığını anlamak
 <h3>Kontrol ve Seçimler</h3>
 <ul>
 <li>Kişiselleştirilmiş reklamları Android ayarlarından sınırlayabilirsiniz (reklam kimliği/kişiselleştirme ayarları).</li>
+<li>Konum iznini istediğiniz zaman Android ayarlarından (Uygulamalar &gt; CleverAlarm &gt; İzinler) kapatabilirsiniz.</li>
 <li>Uygulamanın yerel verilerini temizlemek için Android/iOS’ta “Uygulama verilerini sil” (Clear storage) seçeneğini kullanabilirsiniz.</li>
 </ul>
 <h3>Veri Güvenliği</h3>
@@ -250,6 +272,7 @@ Uygulama performansını ölçmek, hangi ekranların kullanıldığını anlamak
 <li>✅ Duvar kağıdı, kamera görüntüsü ve seçtiğiniz ses dosyaları internete yüklenmez</li>
 <li>⚠️ Reklam, analiz ve çökme raporu için Google (AdMob, Analytics, Crashlytics) ve reklam aracılığı cihaz kimliği işleyebilir ve paylaşabilir</li>
 <li>⚠️ Satın alma/güncelleme/yorum akışları Google Play servisleriyle çalışır</li>
+<li>⚠️ Hava durumu için (isteğe bağlı) yaklaşık konumunuz Open-Meteo ve BigDataCloud servislerine gönderilir; konum izni vermezseniz başkent kullanılır</li>
 </ul>
 <p><strong>Gönül rahatlığıyla kullanabilirsiniz!</strong></p></div>
   </main>
