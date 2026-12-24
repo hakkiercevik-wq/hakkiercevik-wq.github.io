@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uygulama hakkında — CleverAlarm</title>
+<meta name="description" content="CleverAlarm uygulaması hakkında.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="site-icon.png">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #12121c;
+    --fg: #f4f1fb;
+    --muted: #b7b3c7;
+    --line: rgba(255, 255, 255, .08);
+    --card: rgba(22, 33, 62, .72);
+    --accent-2: #ba68c8;
+    --glow: rgba(186, 104, 200, .28);
+    --nav: rgba(18, 18, 28, .72);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    color: var(--fg);
+    background:
+      radial-gradient(900px 420px at 12% -8%, var(--glow), transparent 60%),
+      radial-gradient(700px 380px at 100% 8%, rgba(22, 33, 62, .55), transparent 55%),
+      var(--bg);
+    font: 16px/1.6 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: inherit; }
+  .nav {
+    position: sticky; top: 0; z-index: 5;
+    backdrop-filter: blur(16px);
+    background: var(--nav);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner, .wrap {
+    width: min(1080px, calc(100% - 36px));
+    margin: 0 auto;
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 76px; gap: 16px;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 22px;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 15px;
+  }
+  .nav-links a:hover,
+  .nav-links a[aria-current="page"] { color: var(--fg); }
+  .brand {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none; font-weight: 750; letter-spacing: -.03em;
+    font-size: 1.55rem;
+  }
+  .brand img { width: 42px; height: 42px; border-radius: 12px; }
+  .lang {
+    border: 1px solid var(--line); background: var(--card);
+    color: var(--fg); border-radius: 999px; padding: 7px 14px;
+    font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .wrap { padding: 48px 0 56px; }
+  h1 {
+    margin: 0 0 22px;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    line-height: 1.05;
+    letter-spacing: -.04em;
+  }
+  .about-body {
+    margin: 0;
+    width: 100%;
+    color: var(--muted);
+    white-space: pre-line;
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+  .about-body a { color: var(--accent-2); }
+  [data-lang="en"] { display: none; }
+  html[lang="en"] [data-lang="tr"] { display: none; }
+  html[lang="en"] [data-lang="en"] { display: block; }
+  html[lang="en"] span[data-lang="en"] { display: inline; }
+  @media (max-width: 860px) {
+    .nav-inner { flex-wrap: wrap; padding: 12px 0; }
+    .nav-links { width: 100%; justify-content: flex-start; gap: 16px; }
+    .wrap { padding-top: 32px; }
+  }
+</style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html">
+        <img src="site-icon.png" alt="">
+        CleverAlarm
+      </a>
+      <nav class="nav-links">
+        <a href="about.html" aria-current="page">
+          <span data-lang="tr">Hakkımızda</span>
+          <span data-lang="en">About</span>
+        </a>
+        <a id="privacyLink" href="privacy_tr.html">
+          <span data-lang="tr">Gizlilik politikası</span>
+          <span data-lang="en">Privacy policy</span>
+        </a>
+        <button class="lang" type="button" id="langToggle">English</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1 data-lang="tr">Uygulama hakkında</h1>
+    <h1 data-lang="en">About the app</h1>
+    <p class="about-body" data-lang="tr">Merhaba,
+
+Ben Hakkı Erçevik, CleverAlarm uygulamasının geliştiricisiyim.
+Uyanmakta zorlanan biri olarak, benimle aynı problemi yaşayan siz değerli kullanıcılar için tüm temel fonksiyonlarını ücretsiz kullanabileceğiniz bir alarm uygulaması geliştirdim.
+
+CleverAlarm, sizi gerçekten uyandırmak için tasarlanmış akıllı bir alarm uygulamasıdır.
+Tek dokunuşla kapanan alarmlara veda edin.
+
+Alarm çaldığında, alarmı kapatabilmek için belirlenen görevi tamamlamanız gerekir. Bu sayede alarmı erteleyip tekrar uyumak yerine güne daha bilinçli ve aktif bir şekilde başlarsınız.
+
+Uygulama offline çalışır; herhangi bir sunucuya veya internet bağlantısına ihtiyaç duymaz. Tüm veriler yalnızca sizin cihazınızda saklanır. Basit, hızlı ve odaklanmış bir kullanıcı deneyimi sunar.
+
+İletişim: <a href="mailto:support@cleveralarmapp.com">support@cleveralarmapp.com</a>
+Adres : Altınova Sinan Mahallesi Kepez/Antalya
+
+© 2026 CleverAlarm. Tüm hakları saklıdır.</p>
+    <p class="about-body" data-lang="en">Hello,
+
+My name is Hakkı Erçevik, and I am the developer of the CleverAlarm app.
+As someone who struggles with waking up, I created this app for users who share the same problem, offering all essential features completely free of charge.
+
+CleverAlarm is a smart alarm application designed to truly wake you up.
+Say goodbye to alarms that can be dismissed with a single tap.
+
+When the alarm rings, you must complete a predefined task to turn it off. This helps you start your day consciously and actively instead of snoozing and falling back asleep.
+
+The app works offline and does not require any server or internet connection. All data is stored locally on your device. It provides a simple, fast, and focused user experience.
+
+Contact: <a href="mailto:support@cleveralarmapp.com">support@cleveralarmapp.com</a>
+Address: Altınova Sinan Mahallesi Kepez/Antalya
+
+© 2026 CleverAlarm. All rights reserved.</p>
+  </main>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var toggle = document.getElementById("langToggle");
+    var privacy = document.getElementById("privacyLink");
+    var saved = null;
+    try { saved = localStorage.getItem("cleveralarm-site-lang"); } catch (e) {}
+    var preferred = saved || ((navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+
+    function apply(lang) {
+      root.lang = lang;
+      toggle.textContent = lang === "tr" ? "English" : "Türkçe";
+      privacy.href = lang === "tr" ? "privacy_tr.html" : "privacy_en.html";
+      document.title = lang === "tr"
+        ? "Uygulama hakkında — CleverAlarm"
+        : "About the app — CleverAlarm";
+      try { localStorage.setItem("cleveralarm-site-lang", lang); } catch (e) {}
+    }
+
+    toggle.addEventListener("click", function () {
+      apply(root.lang === "tr" ? "en" : "tr");
+    });
+    apply(preferred === "en" ? "en" : "tr");
+  })();
+</script>
+</body>
+</html>
